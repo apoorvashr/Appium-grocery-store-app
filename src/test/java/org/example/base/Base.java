@@ -1,53 +1,47 @@
 package org.example.base;
 
 import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
-import org.openqa.selenium.remote.DesiredCapabilities;
-import org.testng.ITestResult;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.*;
-import java.lang.reflect.Method;
-import java.net.MalformedURLException;
-import java.net.URL;
+import java.time.Duration;
 
 public class Base {
 
-    public static AndroidDriver driver;
+    protected AndroidDriver driver;
+    protected WebDriverWait webDriverWait;
 
-    @BeforeSuite
-    public void setup() throws Exception {
+    public Base(AndroidDriver driver) {
+        this.driver = driver;
+        this.webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
 
-        if (driver==null) {
-            //start the server
-            AppiumServerManager.startServer();
+    protected WebElement find (By locator) {
+        return webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    protected void click(By locator) {
+        find(locator).click();
+    }
+
+    protected void type(By locator, String text) {
+        WebElement element = find(locator);
+        element.click();
+        element.sendKeys(text);
+    }
+
+    protected String getText (By locator) {
+        return find(locator).getText();
+    }
+
+    protected boolean isDisplayed(By locator) {
+        try {
+            return find(locator).isDisplayed();
+        } catch (Exception e) {
+            return false;
         }
-
-        UiAutomator2Options options = new UiAutomator2Options();
-        options.setDeviceName("ZD2222ZKCX");
-        options.setApp("C:\\Users\\Admin\\Downloads\\General-Store.apk");
-        options.setAutomationName("UIAutomator2");
-        options.setPlatformName("Android");
-
-        driver = new AndroidDriver(new URL("http://127.0.0.1:4723"),options);
-        System.out.println("Android Driver installed");
     }
-
-   @BeforeMethod
-    public void startTest(Method method) throws MalformedURLException {
-
-   }
-
-   @AfterMethod
-   public void endTest(ITestResult result) {
-
-   }
-
-   @AfterSuite
-    public void tearDown() {
-    if (driver!=null) {
-        driver.quit();
-        System.out.println("Driver stopped");
-    }
-    AppiumServerManager.stopServer();
-   }
 
 }
