@@ -26,7 +26,7 @@ public class DashboardPage  extends Base {
     }
 
     public void enterName(By userName,String text){
-        type(userName,"Apoorva");
+        type(userName,"Ap");
     }
 
 }

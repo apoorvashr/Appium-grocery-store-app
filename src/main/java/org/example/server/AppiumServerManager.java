@@ -3,6 +3,9 @@ package org.example.server;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
+import org.example.utils.ConfigReader;
+import org.testng.annotations.*;
+
 import java.io.File;
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -27,18 +30,19 @@ public class AppiumServerManager {
         return isRunning;
     }
 
+    //@BeforeClass(alwaysRun = true)
+    @BeforeSuite(alwaysRun = true)
     public static void startServer()  {
-        if (!isServerRunning((4723))) {
+        if (!isServerRunning(4723)) {
             System.out.println("Starting the appium server");
 
-            String nodePath = "C:\\Program Files\\nodejs\\node.exe";
-            String appiumMainJSPath = "C:\\Users\\Admin\\AppData\\Roaming\\npm\\node_modules\\appium\\build\\lib\\main.js";
+            //String appiumMainJSPath = "C:\\Users\\Admin\\AppData\\Roaming\\npm\\node_modules\\appium\\build\\lib\\main.js";
 
             service = new AppiumServiceBuilder()
                     .usingPort(4723)
-                    .withIPAddress("127.0.0.1")
-                    .withAppiumJS(new File(appiumMainJSPath))
-                    .usingDriverExecutable(new File(nodePath))
+                    .withIPAddress(ConfigReader.get("serverUrl"))
+                    .withAppiumJS(new File(ConfigReader.get("appiumMainJSPath")))
+                    .usingDriverExecutable(new File(ConfigReader.get("nodePath")))
                     .withArgument(GeneralServerFlag.SESSION_OVERRIDE)
                     .withArgument(GeneralServerFlag.LOG_LEVEL, "info")
                     .build();
@@ -50,11 +54,13 @@ public class AppiumServerManager {
         }
     }
 
+    @AfterSuite(alwaysRun = true)
+
     public static void stopServer() {
+
         if ( service!= null&& service.isRunning()) {
             service.stop();
             System.out.println("Appium Server stopped");
         }
     }
-
 }
