@@ -8,12 +8,10 @@ import org.testng.annotations.Test;
 
 import java.net.URL;
 
-import static org.example.server.AppiumServerManager.startServer;
 
 public class DriverManager {
 
     protected AndroidDriver driver;
-
 
     @Test()
     public void setup() throws Exception {
@@ -31,7 +29,6 @@ public class DriverManager {
 
         driver = new AndroidDriver(new URL(ConfigReader.get("url")),options);
     }
-
 
     @AfterClass (alwaysRun = true)
     public void tearDown() {

@@ -12,8 +12,6 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
-    <repositories>
-    </repositories>
 
   <dependencies>
       <!-- https://mvnrepository.com/artifact/io.appium/java-client -->
@@ -23,6 +21,12 @@
           <version>10.0.0</version>
       </dependency>
 
+      <dependency>
+          <groupId>org.seleniumhq.selenium</groupId>
+          <artifactId>selenium-java</artifactId>
+          <version>4.14.1</version>
+      </dependency>
+
       <!-- https://mvnrepository.com/artifact/org.testng/testng -->
       <dependency>
           <groupId>org.testng</groupId>
@@ -30,7 +34,6 @@
           <version>7.10.2</version>
           <!--<scope>test</scope>-->
       </dependency>
-
       <dependency>
           <groupId>org.slf4j</groupId>
           <artifactId>slf4j-simple</artifactId>

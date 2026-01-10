@@ -27,7 +27,10 @@ public final class ConfigReader {
         }
     }
 
-    private ConfigReader() { /* no instantiation */ }
+    //constructor
+    private ConfigReader() {
+        /* no instantiation */
+    }
 
     public static String get(String key) {
         String v = props.getProperty(key);
@@ -41,4 +44,5 @@ public final class ConfigReader {
     public static String getOrDefault(String key, String defaultValue) {
         return props.getProperty(key, defaultValue);
     }
+
 }
